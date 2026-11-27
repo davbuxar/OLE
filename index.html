@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Online Exam</title>
+<style>
+:root{--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--m:#94a3b8;--a:#6366f1;--a2:#22d3ee;--ok:#22c55e;--no:#ef4444;--w:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+input,select{user-select:text}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+.bg i{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;animation:fl 14s ease-in-out infinite alternate;z-index:0}
+.bg i:nth-child(1){width:300px;height:300px;background:var(--a);top:-80px;left:-80px}
+.bg i:nth-child(2){width:260px;height:260px;background:var(--a2);bottom:-60px;right:-60px;animation-delay:-5s}
+.bg i:nth-child(3){width:200px;height:200px;background:#ec4899;top:45%;left:55%;animation-delay:-9s}
+@keyframes fl{to{transform:translate(40px,60px) scale(1.2)}}
+#app{position:relative;z-index:1;max-width:520px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 14px 90px}
+.in{animation:up .5s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.card{background:rgba(30,41,59,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px;margin:12px 0;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+h1,h2{margin:.2em 0;text-align:center}h1{font-size:26px;background:linear-gradient(90deg,var(--a2),var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-size:46px;text-align:center;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+input,select{width:100%;padding:13px 14px;margin:6px 0;border-radius:14px;border:1px solid #334155;background:#0f172a;color:var(--t);font-size:15px;outline:none;transition:.2s}
+input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.btn,.btn2,.sm{border:0;border-radius:14px;font-weight:700;cursor:pointer;color:#fff;transition:.2s;font-size:15px}
+.btn{width:100%;padding:14px;margin-top:10px;background:linear-gradient(90deg,var(--a),#8b5cf6);box-shadow:0 6px 20px rgba(99,102,241,.4)}
+.btn2{width:100%;padding:14px;margin-top:10px;background:#334155}
+.btn:active,.btn2:active,.sm:active{transform:scale(.96)}.btn:disabled,.btn2:disabled{opacity:.4}
+.tabs{display:flex;background:#0f172a;border-radius:14px;padding:4px;margin:10px 0}
+.tabs button{flex:1;padding:10px;border:0;border-radius:11px;background:none;color:var(--m);font-weight:700}
+.tabs .on{background:var(--a);color:#fff}
+.lnk{display:block;text-align:center;color:var(--m);margin-top:14px;font-size:13px;text-decoration:underline;cursor:pointer}
+.top{display:flex;gap:6px;align-items:center;position:sticky;top:0;padding:8px 0;z-index:5}
+.top span{flex:1;font-weight:700;color:var(--m)}.sm{padding:9px 12px;background:#334155;font-size:13px}.ok{background:var(--ok)}.dn{background:var(--no)}
+.bar{height:6px;background:#334155;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width 1s linear,background .3s}
+.qh{display:flex;justify-content:space-between;align-items:center}#tm{font-size:22px;font-weight:800;color:var(--a2)}
+.bm{background:none;border:2px solid #334155;border-radius:12px;padding:6px 10px;font-size:18px;filter:grayscale(1);opacity:.6}.bm.on{filter:none;opacity:1;border-color:var(--w)}
+.q p{font-size:17px;font-weight:600;margin:12px 0}
+.op{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:13px;margin:8px 0;border-radius:14px;border:2px solid #334155;background:#0f172a;color:var(--t);font-size:15px;transition:.2s}
+.op b{background:#334155;border-radius:9px;min-width:28px;height:28px;display:grid;place-items:center}
+.op.sel{border-color:var(--a);background:rgba(99,102,241,.18);animation:pop .3s}.op.sel b{background:var(--a)}.op:disabled{opacity:.45}
+@keyframes pop{50%{transform:scale(1.03)}}
+.nav{display:flex;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.grid button{padding:12px 0;border-radius:12px;border:2px solid #334155;background:#1e293b;color:var(--t);font-weight:700}
+.grid .a{background:var(--ok);border-color:var(--ok)}.grid .b{border-color:var(--w);box-shadow:inset 0 0 0 2px var(--w)}.grid .c{outline:2px solid var(--a2)}
+.leg{font-size:12px;color:var(--m);text-align:center}
+#md,#ov{position:fixed;inset:0;background:rgba(2,6,23,.9);z-index:50;overflow:auto;padding:16px}#md>div,#ov>div{max-width:520px;margin:auto}#ov{z-index:99;display:grid;place-items:center}
+#ld{position:fixed;inset:0;z-index:98;display:grid;place-items:center;background:rgba(2,6,23,.55)}#ld b{width:46px;height:46px;border:5px solid #334155;border-top-color:var(--a2);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#fff;color:#0f172a;padding:10px 16px;border-radius:30px;font-weight:700;opacity:0;transition:.3s;z-index:120;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+#wa{position:fixed;right:16px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.5);z-index:40;animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+.av{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--a);display:block;margin:6px auto;background:#0f172a;cursor:pointer}
+.ring{display:block;margin:10px auto}.ring circle{fill:none;stroke-width:10;stroke-linecap:round}.ring .bg0{stroke:#334155}.ring .fg{stroke:var(--ok);transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:40px;font-weight:800;text-align:center;margin-top:-100px;height:100px;line-height:100px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stats div{background:#0f172a;border-radius:14px;padding:10px;text-align:center}.stats b{display:block;font-size:20px}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #334155;font-size:13px}.hist small{color:var(--m)}
+.pill{padding:4px 10px;border-radius:20px;font-weight:700}
+</style></head><body oncontextmenu="return false">
+<div class="bg"><i></i><i></i><i></i></div><div id="app"></div>
+<a id="wa" target="_blank" rel="noopener">💬</a><div id="md" hidden></div><div id="ov" hidden></div><div id="ld" hidden><b></b></div><div id="toast"></div>
+<script>
+/* ===== CONFIG ===== */
+const API="https://script.google.com/macros/s/AKfycbyYaGWYV2MxNLHNbhN-DglRpwoqkeHVs56DlpWdlGM9lmBHVBV4J7FuJ0cGkDNUTEdg/exec", WA="919263999354", SCH=["DAV PS BUXAR","OTHER DAV","OTHER SCHOOL (NOT DAV)"], SECS=45;
+/* ================== */
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let U=JSON.parse(localStorage.u||'null'),M=[],ex=null,AK='';
+const h=(s,a=1)=>{app.innerHTML=`<div class="${a?'in':''}">${s}</div>`;$('#wa').style.display=ex&&ex.on?'none':'grid';$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello, I need help with the Online Exam app'+(U?' (Student: '+U.name+', '+U.mobile+')':''))};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
+async function api(a,d={}){$('#ld').hidden=false;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,id:U&&U.id,t:U&&U.t,...d})});const j=await r.json();if(!j.ok)toast(j.msg||'Error');return j}catch(e){toast('Network error');return{ok:0}}finally{$('#ld').hidden=true}}
+const fs=()=>{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||(()=>Promise.resolve())).call(e).catch(()=>{})};
+function chk(){const e=document.documentElement,o=$('#ov');if(!e.requestFullscreen||document.fullscreenElement){o.hidden=true;return}o.hidden=false;o.innerHTML='<div class="card" style="text-align:center"><div class="logo">⛶</div><h2>Full Screen Mode</h2><p style="color:var(--m)">This exam runs in full screen only.</p><button class="btn" onclick="fs()">Enter Full Screen</button></div>'}
+document.addEventListener('fullscreenchange',()=>{chk();if(!document.fullscreenElement&&ex&&ex.on)viol()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ex&&ex.on)viol()});
+window.addEventListener('beforeunload',e=>{if(ex&&ex.on){e.preventDefault();e.returnValue=''}});
+['copy','cut','paste','dragstart'].forEach(v=>document.addEventListener(v,e=>{if(ex&&ex.on)e.preventDefault()}));
+document.addEventListener('keydown',e=>{if(ex&&ex.on&&(e.key=='F12'||e.key=='F11'||(e.ctrlKey&&'tnwpsuc'.includes(e.key.toLowerCase()))||e.altKey))e.preventDefault()});
+function viol(){ex.v++;toast(`⚠ Warning ${ex.v}/3: Do not leave the exam!`);if(ex.v>=3)finish()}
+
+function auth(reg){ex=null;h(`<div class="card"><div class="logo">🎓</div><h1>Online Exam</h1>
+<div class="tabs"><button class="${reg?'':'on'}" onclick="auth(0)">Login</button><button class="${reg?'on':''}" onclick="auth(1)">Register</button></div>
+<form onsubmit="return go(event,${reg})">${reg?`<input name="name" placeholder="Student Name" required>
+<div class="row"><input name="cls" placeholder="Class" required><input name="sec" placeholder="Section" required></div>
+<select name="school" required><option value="">Select School</option>${SCH.map(s=>`<option>${s}</option>`).join('')}</select>
+<input name="email" type="email" placeholder="Email" required>`:''}
+<input name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="Mobile (10 digits)" required>
+<input name="pass" type="password" minlength="4" placeholder="Password" required>
+<button class="btn">${reg?'Register':'Login'}</button></form><a class="lnk" onclick="admin()">Admin</a></div>`)}
+async function go(e,reg){e.preventDefault();fs();const d=Object.fromEntries(new FormData(e.target));const r=await api(reg?'register':'login',{...d,id:0});if(r.ok){U=r.u;localStorage.u=JSON.stringify(U);home()}return false}
+const uq=a=>[...new Set(a)];
+function opts(id,a,ph){$(id).innerHTML=`<option value="">${ph}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join('')}
+async function home(){ex=null;h(`<div class="card"><input type="file" id="pf" accept="image/*" hidden onchange="pic(this)">
+<img class="av" id="av" onclick="$('#pf').click()" src="${U.photo||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 8 8%22><rect width=%228%22 height=%228%22 fill=%22%231e293b%22/><text x=%224%22 y=%225.6%22 font-size=%225%22 text-anchor=%22middle%22>📷</text></svg>')}">
+<h2>${esc(U.name)}</h2><p style="text-align:center;color:var(--m);margin:0">Class ${esc(U.cls)}-${esc(U.sec)} • ${esc(U.school)}<br><small>Tap photo to upload / change</small></p></div>
+<div class="card"><h2>Start Exam</h2><select id="c" onchange="cs()"></select><select id="s" onchange="ss()"></select><select id="ch"></select>
+<div class="row"><select id="n"><option>40</option><option>50</option><option>60</option></select><select id="ng"><option value="0">Negative: No</option><option value="1">Negative: Yes (-0.25)</option></select></div>
+<button class="btn" onclick="start()">Start Exam ▶</button></div>
+<div class="card"><h2>My Results</h2><div id="hs" style="color:var(--m);text-align:center">Loading…</div></div><button class="btn2" onclick="out()">Logout</button>`);
+const [m,r]=await Promise.all([api('meta'),api('results')]);if(m.ok){M=m.m;opts('#c',uq(M.map(x=>x[0])),'Class');cs()}
+if(r.ok){window.R=r.r;$('#hs').innerHTML=r.r.length?r.r.map((x,i)=>`<div class="hist"><div style="text-align:left"><b>${esc(x[2])}</b> • ${esc(x[3])}<br><small>${new Date(x[0]).toLocaleString()} • ${x[6]}/${x[4]} correct</small></div><div><span class="pill" style="background:${x[10]>=75?'var(--ok)':'#334155'}">${x[10].toFixed(1)}%</span>${x[10]>=75?`<br><a class="lnk" style="margin:4px 0 0" onclick="cert(${i})">🏆 Certificate</a>`:''}</div></div>`).join(''):'No attempts yet'}}
+function cs(){const c=$('#c').value;opts('#s',uq(M.filter(x=>!c||x[0]==c).map(x=>x[1])),'Subject');ss()}
+function ss(){const c=$('#c').value,s=$('#s').value;opts('#ch',uq(M.filter(x=>(!c||x[0]==c)&&(!s||x[1]==s)).map(x=>x[2])),'Chapter')}
+function pic(i){const f=i.files[0];if(!f)return;const im=new Image();im.onload=async()=>{const k=document.createElement('canvas');k.width=k.height=160;const x=k.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);U.photo=k.toDataURL('image/jpeg',.7);$('#av').src=U.photo;localStorage.u=JSON.stringify(U);await api('photo',{p:U.photo});toast('Photo saved')};im.src=URL.createObjectURL(f)}
+async function start(){const c=$('#c').value,s=$('#s').value,ch=$('#ch').value;if(!c||!s||!ch)return toast('Select class, subject & chapter');fs();
+const r=await api('start',{c,s,ch,n:+$('#n').value});if(!r.ok)return;if(!r.q.length)return toast('No questions found');
+ex={qs:r.q,i:0,ans:{},bm:{},rem:r.q.map(_=>SECS),neg:+$('#ng').value,c,s,ch,v:0,on:1,pause:0};exam()}
+function exam(a=1){const q=ex.qs[ex.i],L=ex.rem[ex.i]<=0,last=ex.i==ex.qs.length-1;
+h(`<div class="top"><span>Q ${ex.i+1}/${ex.qs.length}</span><button class="sm" onclick="pal()">▦ All</button><button class="sm ok" onclick="sub()">Submit</button><button class="sm dn" onclick="out()">Logout</button></div>
+<div class="bar"><i id="tb"></i></div><div class="card q"><div class="qh"><span id="tm"></span><button class="bm ${ex.bm[q.id]?'on':''}" onclick="bmk()">🔖</button></div><p>${esc(q.q)}</p>
+${q.o.map(([k,t],j)=>`<button class="op ${ex.ans[q.id]==k?'sel':''}" ${L?'disabled':''} onclick="pick('${k}')"><b>${'ABCD'[j]}</b><span>${esc(t)}</span></button>`).join('')}</div>
+<div class="nav"><button class="btn2" onclick="mv(-1)" ${ex.i?'':'disabled'}>◀ Prev</button><button class="btn" onclick="mv(1)">${last?'Review ▦':'Next ▶'}</button></div>`,a);tick()}
+function tick(){const r=ex.rem[ex.i];$('#tm').textContent='⏱ '+r+'s';const b=$('#tb');b.style.width=r/SECS*100+'%';b.style.background=r<=10?'var(--no)':r<=20?'var(--w)':'var(--ok)'}
+setInterval(()=>{if(!ex||!ex.on||ex.pause)return;if(ex.rem[ex.i]>0){ex.rem[ex.i]--;if(ex.rem[ex.i]==0){toast("⏰ Time's up");ex.i<ex.qs.length-1?mv(1):(exam(0),pal())}else tick()}},1000);
+function pick(k){const id=ex.qs[ex.i].id;ex.ans[id]==k?delete ex.ans[id]:ex.ans[id]=k;exam(0)}
+function bmk(){const id=ex.qs[ex.i].id;ex.bm[id]=!ex.bm[id];exam(0)}
+function mv(d){if(ex.i+d>=ex.qs.length)return pal();ex.i=Math.max(0,ex.i+d);exam()}
+function pal(){ex.pause=1;const m=$('#md');m.hidden=false;const an=Object.keys(ex.ans).length;
+m.innerHTML=`<div><div class="card"><h2>All Questions</h2><p class="leg">Answered ${an} • Unanswered ${ex.qs.length-an} • Bookmarked ${Object.values(ex.bm).filter(Boolean).length}<br>🟩 answered &nbsp; 🟧 bookmarked &nbsp; ⬜ unattempted</p>
+<div class="grid">${ex.qs.map((q,i)=>`<button class="${ex.ans[q.id]?'a':''} ${ex.bm[q.id]?'b':''} ${i==ex.i?'c':''}" onclick="jmp(${i})">${i+1}</button>`).join('')}</div>
+<button class="btn" onclick="jmp(ex.i)">Back to Exam</button><button class="btn2" style="background:var(--ok)" onclick="sub()">Submit Exam</button></div></div>`}
+function jmp(i){ex.i=i;ex.pause=0;$('#md').hidden=true;exam()}
+function sub(){const a=Object.keys(ex.ans).length;if(confirm(`You answered ${a} of ${ex.qs.length} questions.\nSubmit exam now?`))finish()}
+async function out(){if(ex&&ex.on){if(!confirm('Logging out will submit your exam. Continue?'))return;await finish(1)}U=null;localStorage.removeItem('u');ex=null;$('#md').hidden=true;auth(0)}
+async function finish(lo){if(!ex.on)return;ex.on=0;$('#md').hidden=true;const r=await api('submit',{ids:ex.qs.map(q=>q.id),ans:ex.ans,c:ex.c,s:ex.s,ch:ex.ch,neg:ex.neg});if(!r.ok){ex.on=1;return}if(!lo)result(r)}
+function result(r){const p=r.percent,C=339.3,pass=p>=75;h(`<div class="card" style="text-align:center"><h2>${pass?'🎉 Excellent!':p>=40?'👍 Good Effort':'💪 Keep Practising'}</h2>
+<svg class="ring" width="160" height="160" viewBox="0 0 120 120"><circle class="bg0" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 60 60)" style="stroke:${pass?'var(--ok)':p>=40?'var(--w)':'var(--no)'}"/></svg><div class="big" id="pc">0%</div>
+<div class="stats"><div><b>${r.total}</b>Total</div><div><b>${r.attempted}</b>Attempted</div><div><b style="color:var(--ok)">${r.correct}</b>Correct</div><div><b style="color:var(--no)">${r.wrong}</b>Wrong</div></div>
+<p>Score: <b>${r.score}</b> / ${r.total}${ex.neg?' (negative marking applied)':''}</p>
+${pass?`<button class="btn" onclick='cert(-1,${JSON.stringify({c:ex.c,s:ex.s,ch:ex.ch,p:p,sc:r.score,n:r.total,d:Date.now()})})'>🏆 Get Certificate</button>`:'<p style="color:var(--m)">Score 75% or more to earn a certificate.</p>'}
+<button class="btn2" onclick="home()">Home</button></div>`);
+setTimeout(()=>$('#fg').style.strokeDashoffset=C*(1-p/100),100);let t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1800);$('#pc').textContent=(p*k).toFixed(1)+'%';if(k<1)requestAnimationFrame(f)})(t0)}
+
+function cert(i,o){let d;if(i>=0){const x=R[i];d={c:x[1],s:x[2],ch:x[3],p:x[10],sc:x[9],n:x[4],d:x[0]}}else d=o;
+const k=document.createElement('canvas');k.width=1400;k.height=990;const x=k.getContext('2d'),W=1400,H=990,G='#b8860b';
+let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fffbeb');g.addColorStop(1,'#fef3c7');x.fillStyle=g;x.fillRect(0,0,W,H);
+x.strokeStyle=G;x.lineWidth=14;x.strokeRect(30,30,W-60,H-60);x.lineWidth=3;x.strokeRect(54,54,W-108,H-108);
+x.fillStyle='#1e1b4b';x.fillRect(54,54,W-108,12);x.textAlign='center';
+x.fillStyle=G;x.font='bold 30px Georgia';x.fillText('✦  DAV ONLINE EXAMINATION  ✦',W/2,130);
+x.fillStyle='#1e1b4b';x.font='bold 74px Georgia';x.fillText('CERTIFICATE',W/2,215);x.font='28px Georgia';x.fillText('OF ACHIEVEMENT & EXCELLENCE',W/2,262);
+x.font='italic 26px Georgia';x.fillStyle='#475569';x.fillText('This certificate is proudly presented to',W/2,330);
+const dr=()=>{x.fillStyle='#4338ca';x.font='bold 70px Georgia';x.fillText(U.name,W/2,430);x.fillStyle=G;x.fillRect(W/2-300,448,600,3);
+x.fillStyle='#334155';x.font='26px Georgia';x.fillText(`Class ${U.cls}-${U.sec}  •  ${U.school}`,W/2,500);
+x.font='28px Georgia';x.fillText('for outstanding performance in the examination of',W/2,570);
+x.fillStyle='#1e1b4b';x.font='bold 40px Georgia';x.fillText(`${d.s}  —  ${d.ch}`,W/2,630);x.fillStyle='#334155';x.font='28px Georgia';x.fillText(`Class ${d.c}`,W/2,672);
+x.fillStyle='#15803d';x.font='bold 56px Georgia';x.fillText(`Score: ${(+d.p).toFixed(1)}%`,W/2,750);
+x.fillStyle='#334155';x.font='22px Georgia';x.fillText('Date: '+new Date(d.d).toLocaleDateString(),W/2,790);
+x.strokeStyle='#334155';x.lineWidth=2;[[170,850],[W-420,850]].forEach(([a,b])=>{x.beginPath();x.moveTo(a,b);x.lineTo(a+250,b);x.stroke()});x.font='20px Georgia';x.fillText('Examination Controller',295,880);x.fillText('Principal',W-295,880);
+x.beginPath();x.arc(W/2,860,62,0,7);x.fillStyle=G;x.fill();x.beginPath();x.arc(W/2,860,50,0,7);x.strokeStyle='#fff';x.lineWidth=3;x.stroke();x.fillStyle='#fff';x.font='bold 18px Georgia';x.fillText('VERIFIED',W/2,858);x.fillText('★ ★ ★',W/2,882);
+};
+const fin=()=>{const u=k.toDataURL('image/png');$('#md').hidden=false;$('#md').innerHTML=`<div><div class="card"><img src="${u}" style="width:100%;border-radius:10px"><a class="btn" style="display:block;text-align:center;text-decoration:none" download="Certificate_${esc(U.name)}.png" href="${u}">⬇ Download Certificate</a><button class="btn2" onclick="$('#md').hidden=true">Close</button></div></div>`};
+if(!U.photo){dr();fin();return}
+const im=new Image();im.onload=()=>{dr();x.save();x.beginPath();x.arc(1180,190,85,0,7);x.clip();x.drawImage(im,1095,105,170,170);x.restore();x.strokeStyle=G;x.lineWidth=8;x.beginPath();x.arc(1180,190,89,0,7);x.stroke();fin()};im.src=U.photo}
+
+function admin(){const k=prompt('Admin key');if(!k)return;AK=k;h(`<div class="card"><h2>Admin: Import Questions</h2>
+<a class="lnk" href="sample_questions.csv" download>⬇ Download CSV template (with sample questions)</a>
+<input type="file" id="f" accept=".csv"><label style="font-size:13px;color:var(--m)"><input type="checkbox" id="rp" style="width:auto"> Replace all existing questions</label>
+<button class="btn" onclick="imp()">Import</button><button class="btn2" onclick="auth(0)">Back</button></div>`)}
+async function imp(){const f=$('#f').files[0];if(!f)return toast('Choose a CSV file');const rows=csv(await f.text()).slice(1).filter(r=>r[3]&&r[3].trim());
+for(let i=0;i<rows.length;i+=200){const r=await api('import',{k:AK,rows:rows.slice(i,i+200),rp:$('#rp').checked&&!i});if(!r.ok)return}toast(rows.length+' questions imported ✔')}
+function csv(t){const R=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=ch}else if(ch=='"')q=1;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);R.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);R.push(r)}return R}
+chk();U?home():auth(0);
+</script></body></html>
