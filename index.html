@@ -3,6 +3,7 @@
 <meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Online Exam</title>
 <style>
+[hidden]{display:none!important}
 :root{--bg:#0f172a;--c:#1e293b;--t:#f1f5f9;--m:#94a3b8;--a:#6366f1;--a2:#22d3ee;--ok:#22c55e;--no:#ef4444;--w:#f59e0b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 input,select{user-select:text}
@@ -59,7 +60,7 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(99,102,
 <a id="wa" target="_blank" rel="noopener">💬</a><div id="md" hidden></div><div id="ov" hidden></div><div id="ld" hidden><b></b></div><div id="toast"></div>
 <script>
 /* ===== CONFIG ===== */
-const API="https://script.google.com/macros/s/AKfycbyYaGWYV2MxNLHNbhN-DglRpwoqkeHVs56DlpWdlGM9lmBHVBV4J7FuJ0cGkDNUTEdg/exec", WA="919263999354", SCH=["DAV PS BUXAR","OTHER DAV","OTHER SCHOOL (NOT DAV)"], SECS=45;
+const API="https://script.google.com/macros/s/AKfycbyYaGWYV2MxNLHNbhN-DglRpwoqkeHVs56DlpWdlGM9lmBHVBV4J7FuJ0cGkDNUTEdg/exec", WA="919999999999", SCH=["DAV PS BUXAR","OTHER DAV","OTHER SCHOOL (NOT DAV)"], SECS=45;
 /* ================== */
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let U=JSON.parse(localStorage.u||'null'),M=[],ex=null,AK='';
