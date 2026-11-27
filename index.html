@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<title>Online Exam DAV</title>
+<title>DAV OLE</title>
 <style>
 [hidden]{display:none!important}
 :root{--bg:var(--in);--c:var(--c);--t:#f1f5f9;--m:#94a3b8;--a:#6366f1;--a2:#22d3ee;--ok:#22c55e;--no:#ef4444;--w:#f59e0b;--in:#0f172a;--bd:#334155;--cd:rgba(30,41,59,.72)}
@@ -47,7 +47,7 @@ input:focus,select:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(99,102,
 .leg{font-size:12px;color:var(--m);text-align:center}
 #md,#ov{position:fixed;inset:0;background:rgba(2,6,23,.9);z-index:50;overflow:auto;padding:16px}#md>div,#ov>div{max-width:520px;margin:auto}#ov{z-index:99;display:grid;place-items:center}
 #ld{position:fixed;inset:0;z-index:98;display:grid;place-items:center;background:rgba(2,6,23,.55)}#ld b{width:46px;height:46px;border:5px solid var(--bd);border-top-color:var(--a2);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
-#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,30px);background:#fff;color:var(--in);padding:10px 16px;border-radius:30px;font-weight:700;opacity:0;transition:.3s;z-index:120;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+
 #wa{position:fixed;right:16px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.5);z-index:40;animation:pl 2s infinite}
 @keyframes pl{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
 .av{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--a);display:block;margin:6px auto;background:var(--in);cursor:pointer}
@@ -70,6 +70,16 @@ h1{background-image:linear-gradient(90deg,var(--a2),var(--a),#ec4899,var(--a2));
 .cf{position:fixed;top:-20px;width:10px;height:14px;z-index:130;animation:cf 3s linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
 .lbr{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px;text-align:left}
 .av{box-shadow:0 0 0 4px rgba(99,102,241,.25),0 0 24px rgba(34,211,238,.4)}
+#toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-140px);display:flex;gap:10px;align-items:center;min-width:240px;max-width:92%;padding:12px 16px;border-radius:16px;background:var(--c);color:var(--t);border:1px solid var(--bd);border-left:5px solid var(--a);box-shadow:0 12px 40px rgba(0,0,0,.45);font-weight:600;font-size:14px;z-index:160;transition:transform .5s cubic-bezier(.2,1.4,.4,1);overflow:hidden}
+#toast.on{transform:translate(-50%,0)}#toast i{font-style:normal;font-size:22px}#toast.ok{border-left-color:var(--ok)}#toast.err{border-left-color:var(--no)}#toast.warn{border-left-color:var(--w)}
+#toast::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:currentColor;opacity:.35;transform-origin:left}#toast.on::after{animation:tb 2.8s linear forwards}@keyframes tb{to{transform:scaleX(0)}}
+#dg{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(2,6,23,.75);backdrop-filter:blur(6px);animation:fi .25s}@keyframes fi{from{opacity:0}}
+.dgb{width:100%;max-width:360px;margin-top:40px;text-align:center;background:var(--c);border:1px solid var(--bd);border-radius:26px;padding:0 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:zp .5s cubic-bezier(.2,1.4,.4,1)}@keyframes zp{from{opacity:0;transform:scale(.6) translateY(50px)}}
+.dgi{width:76px;height:76px;margin:-38px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,var(--a),#8b5cf6);box-shadow:0 8px 26px rgba(99,102,241,.55);animation:bob 2.5s ease-in-out infinite}
+.dgb.warn .dgi{background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 8px 26px rgba(239,68,68,.5);animation:shk .6s}@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.dgb h3{margin:6px 0 4px;font-size:20px}.dgb p{margin:0 0 12px;color:var(--m)}.dgb .row{margin-top:12px}.dgb .btn,.dgb .btn2{margin-top:0}
+.pw{position:relative}.pw span{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px}
+.sg{width:100%;height:62px;object-fit:contain;background:#fff;border-radius:10px;margin:6px 0}.sg:not([src]){visibility:hidden}
 </style></head><body oncontextmenu="return false">
 <div class="bg"><i></i><i></i><i></i></div><div id="app"></div>
 <button class="th" id="th" onclick="th()">🌗</button><a id="wa" target="_blank" rel="noopener">💬</a><div id="md" hidden></div><div id="ov" hidden></div><div id="ld" hidden><b></b></div><div id="toast"></div>
@@ -86,8 +96,14 @@ function conf(){for(let i=0;i<70;i++){const d=document.createElement('i');d.clas
 const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let U=JSON.parse(localStorage.u||'null'),M=[],ex=null,AK='';
 const h=(s,a=1)=>{app.innerHTML=`<div class="${a?'in':''}">${s}</div>${ex&&ex.on?'':FT}`;$('#th').style.display=ex&&ex.on?'none':'block';$('#wa').style.display=ex&&ex.on?'none':'grid';$('#wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello, I need help with the Online Exam app'+(U?' (Student: '+U.name+', '+U.mobile+')':''))};
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
-async function api(a,d={}){$('#ld').hidden=false;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,id:U&&U.id,t:U&&U.t,...d})});const j=await r.json();if(!j.ok)toast(j.msg||'Error');return j}catch(e){toast('Network error');return{ok:0}}finally{$('#ld').hidden=true}}
+let tt;const toast=(m,t)=>{t=t||(/✔|saved/i.test(m)?'ok':/⚠|⏰|🚫|Select|Choose|No questions/.test(m)?'warn':'info');const e=$('#toast');e.className='';void e.offsetWidth;e.innerHTML=`<i>${{ok:'✅',err:'❌',warn:'⚠️',info:'💡'}[t]}</i><span>${esc(m.replace(/^[^\p{L}\p{N}]+/u,''))}</span>`;e.className='on '+t;clearTimeout(tt);tt=setTimeout(()=>e.className='',2800)};
+function dlg(o){return new Promise(res=>{const d=document.createElement('div');d.id='dg';
+d.innerHTML=`<div class="dgb ${o.tone||''}"><div class="dgi">${o.icon||'❓'}</div><h3>${o.title}</h3><p>${o.msg||''}</p>${o.input?`<div class="pw"><input id="dgi" type="${o.input}" placeholder="${o.ph||''}" autocomplete="off"><span onclick="const i=$('#dgi');i.type=i.type=='password'?'text':'password'">👁</span></div>`:''}<div class="row">${o.cancel===false?'':`<button class="btn2" id="dgc">${o.cancel||'Cancel'}</button>`}<button class="btn" id="dgo">${o.ok||'OK'}</button></div></div>`;
+document.body.appendChild(d);const i=$('#dgi');i&&setTimeout(()=>i.focus(),350);
+const cl=v=>{d.style.transition='.2s';d.style.opacity=0;d.firstChild.style.transition='.2s';d.firstChild.style.transform='scale(.8)';setTimeout(()=>d.remove(),200);res(v)};
+$('#dgo').onclick=()=>cl(o.input?i.value:true);const c=$('#dgc');if(c)c.onclick=()=>cl(o.input?null:false);
+if(i)i.addEventListener('keydown',e=>{if(e.key=='Enter')$('#dgo').click()})})}
+async function api(a,d={}){$('#ld').hidden=false;try{const r=await fetch(API,{method:'POST',body:JSON.stringify({a,id:U&&U.id,t:U&&U.t,...d})});const j=await r.json();if(!j.ok&&!d.q)toast(j.msg||'Error','err');return j}catch(e){toast('Network error. Check your connection.','err');return{ok:0}}finally{$('#ld').hidden=true}}
 const fs=()=>{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||(()=>Promise.resolve())).call(e).catch(()=>{})};
 function chk(){const o=$('#ov');if(!(ex&&ex.on)||!document.documentElement.requestFullscreen||document.fullscreenElement){o.hidden=true;return}o.hidden=false;o.innerHTML='<div class="card" style="text-align:center"><div class="logo">⚠️</div><h2>Return to Full Screen</h2><p style="color:var(--m)">You left full screen. This is recorded as a warning.</p><button class="btn" onclick="fs()">Continue Exam</button></div>'}
 document.addEventListener('fullscreenchange',()=>{chk();if(!document.fullscreenElement&&ex&&ex.on)viol()});
@@ -95,7 +111,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&ex&&ex.on)
 window.addEventListener('beforeunload',e=>{if(ex&&ex.on){e.preventDefault();e.returnValue=''}});
 ['copy','cut','paste','dragstart'].forEach(v=>document.addEventListener(v,e=>{if(ex&&ex.on)e.preventDefault()}));
 document.addEventListener('keydown',e=>{if(ex&&ex.on&&(e.key=='F12'||e.key=='F11'||(e.ctrlKey&&'tnwpsuc'.includes(e.key.toLowerCase()))||e.altKey))e.preventDefault()});
-function viol(){ex.v++;toast(`⚠ Warning ${ex.v}/3: Do not leave the exam!`);if(ex.v>=3)finish()}
+function viol(){ex.v++;toast(`⚠ Warning ${ex.v}/3: Do not leave the exam!`);if(ex.v>=3){toast('🚫 Exam auto-submitted due to violations','err');finish()}}
 
 function auth(reg){ex=null;h(`<div class="card">${brand()}
 <div class="tabs"><button class="${reg?'':'on'}" onclick="auth(0)">Login</button><button class="${reg?'on':''}" onclick="auth(1)">Register</button></div>
@@ -106,7 +122,7 @@ function auth(reg){ex=null;h(`<div class="card">${brand()}
 <input name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="Mobile (10 digits)" required>
 <input name="pass" type="password" minlength="4" placeholder="Password" required>
 <button class="btn">${reg?'Register':'Login'}</button></form><a class="lnk" onclick="admin()">Admin</a></div>`)}
-async function go(e,reg){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await api(reg?'register':'login',{...d,id:0});if(r.ok){U=r.u;localStorage.u=JSON.stringify(U);home()}return false}
+async function go(e,reg){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await api(reg?'register':'login',{...d,id:0});if(r.ok){U=r.u;localStorage.u=JSON.stringify(U);toast(reg?'Registration successful! Welcome aboard':'Welcome back, '+U.name,'ok');home()}return false}
 const uq=a=>[...new Set(a)];
 function opts(id,a,ph){$(id).innerHTML=`<option value="">${ph}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join('')}
 async function home(){ex=null;h(`<div class="card">${brand()}<input type="file" id="pf" accept="image/*" hidden onchange="pic(this)">
@@ -116,7 +132,7 @@ async function home(){ex=null;h(`<div class="card">${brand()}<input type="file" 
 <div class="row"><select id="n"><option>40</option><option>50</option><option>60</option></select><select id="ng"><option value="0">Negative: No</option><option value="1">Negative: Yes (-0.25)</option></select></div>
 <div class="row"><select id="tmr"><option value="45">⏱ 45 sec / question</option><option value="30">⏱ 30 sec / question</option></select><select id="snd"><option value="1">🔔 Sound On</option><option value="0">🔕 Sound Off</option></select></div><button class="btn" onclick="start()">🚀 Start Examination</button></div>
 <div class="card"><h2>My Results</h2><div id="hs" style="color:var(--m);text-align:center">Loading…</div></div><div class="card"><h2>🏆 Top Performers</h2><div id="lb" style="text-align:center"><button class="btn2" onclick="lb()">Show Leaderboard</button></div></div><button class="btn2" onclick="out()">Logout</button>`);
-const [m,r]=await Promise.all([api('meta'),api('results')]);if(m.ok){M=m.m;opts('#c',uq(M.map(x=>x[0])),'Class');cs()}
+const [m,r]=await Promise.all([api('meta'),api('results')]);if(m.ok){M=m.m;window.SIG=m.sig||{};opts('#c',uq(M.map(x=>x[0])),'Class');cs()}
 if(r.ok){window.R=r.r;$('#k1').textContent=r.r.length;$('#k2').textContent=r.r.length?Math.max(...r.r.map(x=>x[10])).toFixed(0):0;$('#k3').textContent=r.r.filter(x=>x[10]>=75).length;$('#hs').innerHTML=r.r.length?r.r.map((x,i)=>`<div class="hist"><div style="text-align:left"><b>${esc(x[2])}</b> • ${esc(x[3])}<br><small>${new Date(x[0]).toLocaleString()} • ${x[6]}/${x[4]} correct</small></div><div><span class="pill" style="background:${x[10]>=75?'var(--ok)':'#334155'}">${x[10].toFixed(1)}%</span>${x[10]>=75?`<br><a class="lnk" style="margin:4px 0 0" onclick="cert(${i})">🏆 Certificate</a>`:''}</div></div>`).join(''):'No attempts yet'}}
 async function lb(){const r=await api('board');if(r.ok)$('#lb').innerHTML=r.b.length?r.b.map((x,i)=>`<div class="lbr"><b>${['🥇','🥈','🥉'][i]||i+1}</b><span style="flex:1">${esc(x[0])}<br><small style="color:var(--m)">Class ${esc(x[1])} • ${esc(x[2])}</small></span><b>${(+x[3]).toFixed(1)}%</b></div>`).join(''):'No data yet'}
 function cs(){const c=$('#c').value;opts('#s',uq(M.filter(x=>!c||x[0]==c).map(x=>x[1])),'Subject');ss()}
@@ -140,8 +156,8 @@ m.innerHTML=`<div><div class="card"><h2>All Questions</h2><p class="leg">Answere
 <div class="grid">${ex.qs.map((q,i)=>`<button class="${ex.ans[q.id]?'a':''} ${ex.bm[q.id]?'b':''} ${i==ex.i?'c':''}" onclick="jmp(${i})">${i+1}</button>`).join('')}</div>
 <button class="btn" onclick="jmp(ex.i)">Back to Exam</button><button class="btn2" style="background:var(--ok)" onclick="sub()">Submit Exam</button></div></div>`}
 function jmp(i){ex.i=i;ex.pause=0;$('#md').hidden=true;exam()}
-function sub(){const a=Object.keys(ex.ans).length;if(confirm(`You answered ${a} of ${ex.qs.length} questions.\nSubmit exam now?`))finish()}
-async function out(){if(ex&&ex.on){if(!confirm('Logging out will submit your exam. Continue?'))return;await finish(1)}U=null;localStorage.removeItem('u');ex=null;$('#md').hidden=true;auth(0)}
+async function sub(){const a=Object.keys(ex.ans).length,n=ex.qs.length;if(await dlg({icon:'📝',title:'Submit Exam?',msg:`You answered <b>${a}</b> of <b>${n}</b> questions.${a<n?`<br><span style="color:var(--w)">${n-a} still unanswered</span>`:'<br>Great, all done!'}`,ok:'Yes, Submit',cancel:'Keep Going'}))finish()}
+async function out(){if(ex&&ex.on){if(!await dlg({tone:'warn',icon:'🚪',title:'Exit Exam?',msg:'Logging out will <b>submit your exam right now</b>. You will not be able to resume it.',ok:'Submit & Logout',cancel:'Stay in Exam'}))return;await finish(1)}else if(!await dlg({icon:'👋',title:'Logout?',msg:'See you again soon, '+esc(U.name)+'!',ok:'Logout',cancel:'Stay'}))return;U=null;localStorage.removeItem('u');ex=null;$('#md').hidden=true;auth(0)}
 async function finish(lo){if(!ex.on)return;ex.on=0;chk();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#md').hidden=true;const r=await api('submit',{ids:ex.qs.map(q=>q.id),ans:ex.ans,c:ex.c,s:ex.s,ch:ex.ch,neg:ex.neg});if(!r.ok){ex.on=1;return}if(!lo)result(r)}
 function result(r){const p=r.percent,C=339.3,pass=p>=75;h(`<div class="card" style="text-align:center"><h2>${pass?'🎉 Excellent!':p>=40?'👍 Good Effort':'💪 Keep Practising'}</h2>
 <svg class="ring" width="160" height="160" viewBox="0 0 120 120"><circle class="bg0" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 60 60)" style="stroke:${pass?'var(--ok)':p>=40?'var(--w)':'var(--no)'}"/></svg><div class="big" id="pc">0%</div>
@@ -169,15 +185,20 @@ x.strokeStyle='#334155';x.lineWidth=2;[[170,850],[W-420,850]].forEach(([a,b])=>{
 x.beginPath();x.arc(W/2,860,62,0,7);x.fillStyle=G;x.fill();x.beginPath();x.arc(W/2,860,50,0,7);x.strokeStyle='#fff';x.lineWidth=3;x.stroke();x.fillStyle='#fff';x.font='bold 18px Georgia';x.fillText('VERIFIED',W/2,858);x.fillText('★ ★ ★',W/2,882);
 };
 const fin=()=>{const u=k.toDataURL('image/png');$('#md').hidden=false;$('#md').innerHTML=`<div><div class="card"><img src="${u}" style="width:100%;border-radius:10px"><a class="btn" style="display:block;text-align:center;text-decoration:none" download="Certificate_${esc(U.name)}.png" href="${u}">⬇ Download Certificate</a><button class="btn2" onclick="$('#md').hidden=true">Close</button></div></div>`};
-if(!U.photo){dr();fin();return}
-const im=new Image();im.onload=()=>{dr();x.save();x.beginPath();x.arc(1180,190,85,0,7);x.clip();x.drawImage(im,1095,105,170,170);x.restore();x.strokeStyle=G;x.lineWidth=8;x.beginPath();x.arc(1180,190,89,0,7);x.stroke();fin()};im.src=U.photo}
+const ld=u=>new Promise(r=>{if(!u)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}),sg=(i,cx)=>{if(!i)return;const q=Math.min(220/i.width,80/i.height),w=i.width*q,hh=i.height*q;x.drawImage(i,cx-w/2,846-hh,w,hh)};
+(async()=>{const S=window.SIG||{},[im,e,p]=await Promise.all([ld(U.photo),ld(S.ec),ld(S.pr)]);dr();sg(e,295);sg(p,W-295);
+if(im){x.save();x.beginPath();x.arc(1180,190,85,0,7);x.clip();x.drawImage(im,1095,105,170,170);x.restore();x.strokeStyle=G;x.lineWidth=8;x.beginPath();x.arc(1180,190,89,0,7);x.stroke()}fin()})()}
 
-function admin(){const k=prompt('Admin key');if(!k)return;AK=k;h(`<div class="card"><h2>Admin: Import Questions</h2>
+async function admin(){const k=await dlg({icon:'🔐',title:'Admin Access',msg:'Enter the admin passkey to continue',input:'password',ph:'Admin passkey',ok:'Unlock',cancel:'Cancel'});if(!k)return;
+const r=await api('adminchk',{k,id:0,q:1});if(!r.ok){await dlg({tone:'warn',icon:'⛔',title:'Access Denied',msg:'The passkey you entered is incorrect.',ok:'Try Again',cancel:false});return admin()}
+AK=k;const SG=r.sig||{};toast('Admin unlocked','ok');h(`<div class="card"><h2>🛠 Admin Panel</h2><h3 style="margin:10px 0 0">✍ Certificate Signatures</h3><div class="row"><div><small>Exam Controller</small><img id="s_ec" class="sg" ${SG.ec?`src="${SG.ec}"`:''}><input type="file" accept="image/*" onchange="sig(this,'ec')"></div><div><small>Principal</small><img id="s_pr" class="sg" ${SG.pr?`src="${SG.pr}"`:''}><input type="file" accept="image/*" onchange="sig(this,'pr')"></div></div><h3 style="margin:16px 0 0">📥 Import Questions</h3>
 <a class="lnk" href="sample_questions.csv" download>⬇ Download CSV template (with sample questions)</a>
 <input type="file" id="f" accept=".csv"><label style="font-size:13px;color:var(--m)"><input type="checkbox" id="rp" style="width:auto"> Replace all existing questions</label>
 <button class="btn" onclick="imp()">Import</button><button class="btn2" onclick="auth(0)">Back</button></div>`)}
 async function imp(){const f=$('#f').files[0];if(!f)return toast('Choose a CSV file');const rows=csv(await f.text()).slice(1).filter(r=>r[3]&&r[3].trim());
-for(let i=0;i<rows.length;i+=200){const r=await api('import',{k:AK,rows:rows.slice(i,i+200),rp:$('#rp').checked&&!i});if(!r.ok)return}toast(rows.length+' questions imported ✔')}
+for(let i=0;i<rows.length;i+=200){const r=await api('import',{k:AK,rows:rows.slice(i,i+200),rp:$('#rp').checked&&!i});if(!r.ok)return}toast(rows.length+' questions imported successfully','ok')}
+function sig(i,w){const f=i.files[0];if(!f)return;const im=new Image();im.onload=async()=>{const k=Math.min(1,320/im.width,110/im.height),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let j=0;j<p.length;j+=4){if((p[j]+p[j+1]+p[j+2])/3>185)p[j+3]=0}x.putImageData(d,0,0);const u=c.toDataURL('image/png');
+if(u.length>45000)return toast('Signature too detailed. Use a simpler image','warn');const r=await api('setsig',{k:AK,w,p:u,id:0});if(r.ok){$('#s_'+w).src=u;window.SIG=window.SIG||{};SIG[w]=u;toast('Signature saved successfully','ok')}};im.src=URL.createObjectURL(f)}
 function csv(t){const R=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=ch}else if(ch=='"')q=1;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);R.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);R.push(r)}return R}
 chk();U?home():auth(0);
 </script></body></html>
